@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI在财务部门的实际场景应用 - HTML版PPT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 字体 -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- 图标库（Font Awesome） -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-alt: #020617;
+      --card-bg: #020617;
+      --border: #1f2937;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --accent-2: #22c55e;
+      --accent-3: #eab308;
+      --accent-4: #f97316;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --danger: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at top left, #0f172a 0, #020617 55%, #000 100%);
+      color: var(--text-main);
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 64px 80px;
+      display: none;
+      background: transparent;
+    }
+
+    .slide::before {
+      content: '';
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(circle at top right, rgba(59,130,246,0.14), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(56,189,248,0.12), transparent 55%);
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .slide.active {
+      display: block;
+      animation: fadeIn 280ms ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: 46px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 30px;
+      margin-bottom: 22px;
+    }
+
+    h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+    }
+
+    .tagline {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--accent-3);
+    }
+
+    .footer-meta {
+      position: absolute;
+      bottom: 56px;
+      left: 80px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-meta span {
+      padding-right: 16px;
+      border-right: 1px solid rgba(148,163,184,0.35);
+    }
+
+    .footer-meta span:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    /* 通用布局 */
+    .two-column {
+      display: flex;
+      gap: 40px;
+      margin-top: 24px;
+      height: calc(100% - 120px);
+    }
+
+    .two-column .col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .three-column {
+      display: flex;
+      gap: 24px;
+      margin-top: 24px;
+      height: calc(100% - 120px);
+    }
+
+    .three-column .col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .flex {
+      display: flex;
+    }
+
+    .items-center {
+      align-items: center;
+    }
+
+    .justify-between {
+      justify-content: space-between;
+    }
+
+    .mt-4 { margin-top: 16px; }
+    .mt-6 { margin-top: 24px; }
+    .mt-8 { margin-top: 32px; }
+    .mt-10 { margin-top: 40px; }
+
+    /* 卡片与视觉元素 */
+    .card {
+      background: radial-gradient(circle at top left, rgba(148,163,184,0.16), transparent 50%),
+                  rgba(15,23,42,0.96);
+      border: 1px solid rgba(75,85,99,0.85);
+      box-shadow: 0 22px 60px rgba(0,0,0,0.55);
+      border-radius: 20px;
+      padding: 20px 22px;
+    }
+
+    .card-soft {
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(55,65,81,0.85);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+
+    .card-ghost {
+      background: rgba(15,23,42,0.65);
+      border: 1px solid rgba(55,65,81,0.6);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .card-accent-blue {
+      background: linear-gradient(145deg, rgba(37,99,235,0.22), rgba(15,23,42,0.98));
+      border-color: rgba(59,130,246,0.65);
+    }
+
+    .card-accent-green {
+      background: linear-gradient(145deg, rgba(22,163,74,0.22), rgba(15,23,42,0.98));
+      border-color: rgba(34,197,94,0.7);
+    }
+
+    .card-accent-amber {
+      background: linear-gradient(145deg, rgba(217,119,6,0.22), rgba(15,23,42,0.98));
+      border-color: rgba(234,179,8,0.7);
+    }
+
+    .card-accent-rose {
+      background: linear-gradient(145deg, rgba(244,63,94,0.22), rgba(15,23,42,0.98));
+      border-color: rgba(248,113,113,0.7);
+    }
+
+    .icon-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .icon-circle.alt-green {
+      background: rgba(34,197,94,0.15);
+      color: var(--accent-2);
+    }
+
+    .icon-circle.alt-amber {
+      background: rgba(234,179,8,0.16);
+      color: var(--accent-3);
+    }
+
+    .icon-circle.alt-rose {
+      background: rgba(248,113,113,0.16);
+      color: var(--danger);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--accent);
+      background: rgba(15,23,42,0.86);
+      border: 1px solid rgba(59,130,246,0.65);
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .list {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 6px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .list li::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 0.7em;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .list-strong li strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent-3);
+      margin-bottom: 8px;
+    }
+
+    .emphasis {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      color: var(--text-muted);
+      background: rgba(15,23,42,0.9);
+    }
+
+    .chip.blue { border-color: rgba(59,130,246,0.85); color: #bfdbfe; }
+    .chip.green { border-color: rgba(34,197,94,0.85); color: #bbf7d0; }
+    .chip.amber { border-color: rgba(234,179,8,0.85); color: #fef3c7; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(15,23,42,0.9);
+      color: var(--text-muted);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-2);
+    }
+
+    /* 流程图 */
+    .flow {
+      display: flex;
+      gap: 14px;
+      margin-top: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .flow-step {
+      flex: 1;
+      min-width: 120px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(15,23,42,0.92);
+      border: 1px solid rgba(55,65,81,0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .flow-step-title {
+      font-size: 14px;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .flow-step-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .flow-arrow {
+      font-size: 16px;
+      color: rgba(148,163,184,0.9);
+    }
+
+    /* 时间轴 / 进度排期 */
+    .timeline {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 16px 16px 16px 18px;
+      border-radius: 18px;
+      background: rgba(15,23,42,0.92);
+      border: 1px solid rgba(55,65,81,0.85);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 16px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .timeline-quarter {
+      font-size: 13px;
+      font-weight: 600;
+      margin-left: 10px;
+      color: #e5e7eb;
+      margin-bottom: 4px;
+    }
+
+    .timeline-focus {
+      font-size: 12px;
+      margin-left: 10px;
+      color: var(--accent-3);
+      margin-bottom: 6px;
+    }
+
+    .timeline-list {
+      list-style: none;
+      margin-left: 10px;
+      margin-top: 4px;
+    }
+
+    .timeline-list li {
+      position: relative;
+      padding-left: 10px;
+      margin-bottom: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .timeline-list li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: rgba(148,163,184,0.9);
+    }
+
+    /* 图表占位 */
+    .chart-placeholder {
+      margin-top: 12px;
+      height: 260px;
+      border-radius: 22px;
+      background:
+        linear-gradient(145deg, rgba(37,99,235,0.24), transparent 65%),
+        rgba(15,23,42,0.96);
+      border: 1px solid rgba(59,130,246,0.7);
+      padding: 14px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent-2);
+    }
+
+    .legend-dot.alt {
+      background: var(--danger);
+    }
+
+    .chart-lines {
+      position: absolute;
+      inset: 34px 16px 12px 16px;
+      display: grid;
+      grid-template-rows: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .chart-row {
+      border-top: 1px dashed rgba(55,65,81,0.8);
+    }
+
+    .chart-line-main, .chart-line-aux {
+      position: absolute;
+      bottom: 32px;
+      left: 20px;
+      right: 18px;
+      height: 140px;
+      pointer-events: none;
+    }
+
+    .chart-line-main path,
+    .chart-line-aux path {
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .chart-line-main path {
+      stroke: #4ade80;
+      filter: drop-shadow(0 0 6px rgba(74,222,128,0.7));
+    }
+
+    .chart-line-aux path {
+      stroke: #fb7185;
+      stroke-dasharray: 4 4;
+      opacity: 0.9;
+    }
+
+    /* 表格型映射 */
+    .mapping-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1.4fr 1.6fr;
+      gap: 18px;
+    }
+
+    .mapping-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(55,65,81,0.8);
+    }
+
+    .mapping-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      color: var(--accent-3);
+      border: 1px solid rgba(234,179,8,0.7);
+      white-space: nowrap;
+    }
+
+    .mapping-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mapping-text strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* 导航 */
+    .nav {
+      position: fixed;
+      bottom: 18px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 40px;
+      pointer-events: none;
+    }
+
+    .nav-left,
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(75,85,99,0.9);
+      background: rgba(15,23,42,0.96);
+      color: #e5e7eb;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn i {
+      font-size: 12px;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .page-indicator {
+      font-size: 13px;
+      color: var(--text-muted);
+      background: rgba(15,23,42,0.96);
+      border-radius: 999px;
+      padding: 4px 10px;
+      border: 1px solid rgba(75,85,99,0.8);
+      pointer-events: auto;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      opacity: 0.9;
+    }
+
+    /* 自适应（窄屏保持结构整洁） */
+    @media (max-width: 1024px) {
+      .slide {
+        padding: 36px 22px 80px;
+      }
+
+      h1 { font-size: 32px; }
+      h2 { font-size: 24px; }
+
+      .two-column,
+      .three-column {
+        flex-direction: column;
+        height: auto;
+        overflow-y: auto;
+      }
+
+      .timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-meta {
+        position: static;
+        margin-top: 24px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <!-- 第1页：封面 -->
+    <section class="slide active" data-index="0">
+      <div style="display:flex;flex-direction:column;justify-content:center;height:100%;padding-right:10%;">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>AI 在财务部门的实际场景应用</span>
+        </div>
+        <h1>AI在财务部门的实际场景应用</h1>
+        <div class="subtitle">从痛点识别到智能解决方案及 2026 年落地排期</div>
+        <div class="tagline">聚焦票据识别与核算、滚动预测、数据加工等高频场景，打造“智能财务运营中枢”</div>
+
+        <div class="mt-8 three-column">
+          <div class="col card-soft">
+            <div class="icon-circle">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <div class="label">01·AI 分类</div>
+            <h3>AI 能力全景</h3>
+            <p>从感知智能、认知智能到决策与执行智能，梳理可直接嵌入财务流程的关键能力。</p>
+          </div>
+          <div class="col card-soft">
+            <div class="icon-circle alt-amber">
+              <i class="fa-solid fa-file-invoice-dollar"></i>
+            </div>
+            <div class="label">02·业务痛点</div>
+            <h3>财务场景深度剖析</h3>
+            <p>围绕票据识别与核算、滚动预测、数据导出与加工等重复式工作，拆解效率与风控难题。</p>
+          </div>
+          <div class="col card-soft">
+            <div class="icon-circle alt-green">
+              <i class="fa-solid fa-road"></i>
+            </div>
+            <div class="label">03·2026 排期</div>
+            <h3>AI 融入财务节奏</h3>
+            <p>以季度为节奏制定 2026 年 AI 项目路线图，确保技术、流程与组织协同落地。</p>
+          </div>
+        </div>
+
+        <div class="footer-meta">
+          <span>财务数字化小组</span>
+          <span>内部分享材料</span>
+          <span>日期：2026 年 </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第2页：AI 概述与分类 -->
+    <section class="slide" data-index="1">
+      <div class="flex justify-between items-center">
+        <div>
+          <div class="label">Part 1</div>
+          <h2>AI 概述与分类：财务可以用到哪些智能能力？</h2>
+        </div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>聚焦“可落地能力”，而非技术概念堆砌</span>
+        </div>
+      </div>
+
+      <div class="two-column">
+        <div class="col">
+          <div class="card">
+            <h3>1. 人工智能的三个层次</h3>
+            <ul class="list list-strong mt-4">
+              <li><strong>感知智能：</strong>让机器“看得懂、听得清”票据和语音，例如图像识别、票据 OCR、语音录入。</li>
+              <li><strong>认知智能：</strong>让机器“读得懂、想得明白”，如自然语言处理、知识图谱、智能问答。</li>
+              <li><strong>决策与执行智能：</strong>基于数据进行预测和自动决策，并通过 RPA 等工具自动执行。</li>
+            </ul>
+
+            <h3 class="mt-6">2. 面向财务的 AI 分类</h3>
+            <ul class="list list-strong mt-4">
+              <li><strong>机器学习 / 深度学习：</strong>预测收入、成本、现金流，做滚动预测和异常检测。</li>
+              <li><strong>NLP（自然语言处理）：</strong>解析合同条款、报销说明，支持自然语言检索报表。</li>
+              <li><strong>计算机视觉（CV）：</strong>识别发票、收据、合同扫描件，自动提取关键字段。</li>
+              <li><strong>RPA + AI：</strong>驱动“财务机器人”，自动完成导数、对账、入账等重复性操作。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card-soft">
+            <h3>3. AI 能力与财务场景对照</h3>
+            <div class="chip-row">
+              <div class="chip blue">票据影像识别（OCR + CV）</div>
+              <div class="chip green">智能预测模型（ML）</div>
+              <div class="chip amber">报表问答（NLP）</div>
+              <div class="chip blue">异常交易检测</div>
+              <div class="chip green">RPA 自动过账</div>
+            </div>
+
+            <div class="mt-6 three-column" style="height:auto;">
+              <div class="col card-ghost">
+                <div class="icon-circle">
+                  <i class="fa-solid fa-camera"></i>
+                </div>
+                <h3>感知智能</h3>
+                <ul class="list mt-2">
+                  <li>发票、收据、合同影像识别</li>
+                  <li>票面金额、税率、抬头等字段抽取</li>
+                  <li>票据真伪、重复报销校验</li>
+                </ul>
+              </div>
+              <div class="col card-ghost">
+                <div class="icon-circle alt-green">
+                  <i class="fa-solid fa-magnifying-glass-chart"></i>
+                </div>
+                <h3>认知与决策智能</h3>
+                <ul class="list mt-2">
+                  <li>收入、费用、利润滚动预测</li>
+                  <li>预算偏差分析与驱动因素拆解</li>
+                  <li>现金流告警与情景模拟</li>
+                </ul>
+              </div>
+              <div class="col card-ghost">
+                <div class="icon-circle alt-amber">
+                  <i class="fa-solid fa-robot"></i>
+                </div>
+                <h3>执行智能</h3>
+                <ul class="list mt-2">
+                  <li>RPA 自动导数、清洗和入账</li>
+                  <li>自动对账与差异提示</li>
+                  <li>周期性报表自动生成与分发</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第3页：财务场景痛点总览 -->
+    <section class="slide" data-index="2">
+      <div class="flex justify-between items-center">
+        <div>
+          <div class="label">Part 2 · 现状与痛点</div>
+          <h2>财务部门核心痛点总览：高频、重复、风险集中</h2>
+        </div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>目标：明确“哪里痛”，为 AI 选型提供抓手</span>
+        </div>
+      </div>
+
+      <div class="three-column">
+        <div class="col card-soft">
+          <div class="icon-circle alt-amber">
+            <i class="fa-solid fa-file-circle-exclamation"></i>
+          </div>
+          <h3>痛点一：票据识别及核算</h3>
+          <ul class="list list-strong mt-2">
+            <li><strong>票据格式多样：</strong>纸质 / 电子发票、收据、合同、报销单标准不一。</li>
+            <li><strong>识别与录入依赖人工：</strong>需反复核对金额、税率、抬头等关键字段。</li>
+            <li><strong>错录与漏录风险：</strong>影响凭证准确性，增加审计与税务风险。</li>
+          </ul>
+        </div>
+
+        <div class="col card-soft">
+          <div class="icon-circle alt-green">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3>痛点二：业务数据滚动预测</h3>
+          <ul class="list list-strong mt-2">
+            <li><strong>数据源分散：</strong>业务、销售、运营数据分布在多个系统和 Excel 中。</li>
+            <li><strong>模型搭建耗时：</strong>依赖人工建模和反复调参，预测周期长。</li>
+            <li><strong>版本管理混乱：</strong>多人协作时预测口径难统一，历史数据难追溯。</li>
+          </ul>
+        </div>
+
+        <div class="col card-soft">
+          <div class="icon-circle">
+            <i class="fa-solid fa-rotate"></i>
+          </div>
+          <h3>痛点三：数据导出及加工等重复工作</h3>
+          <ul class="list list-strong mt-2">
+            <li><strong>多系统频繁导数：</strong>ERP、费用系统、银行流水、业务系统等重复操作。</li>
+            <li><strong>清洗与加工依赖人工：</strong>合并、拆分、透视、VLOOKUP 等操作高度重复。</li>
+            <li><strong>时间被“格式化工作”占用：</strong>财务难以腾出精力做业务分析与决策支持。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-6 card-ghost">
+        <div class="flex justify-between items-center">
+          <div>
+            <h3>共性问题：人效与风险的双重压力</h3>
+            <p class="mt-2">以上痛点的共性是：<span class="emphasis">高频、规则明确但操作繁琐，且对准确性要求极高</span>。这正是 AI 擅长的领域。</p>
+          </div>
+          <div class="chip-row">
+            <span class="chip blue">高重复</span>
+            <span class="chip green">规则驱动</span>
+            <span class="chip amber">数据密集</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第4页：痛点一 票据识别及核算 -->
+    <section class="slide" data-index="3">
+      <div class="flex justify-between items-center">
+        <div>
+          <div class="label">Pain Point 1</div>
+          <h2>票据识别及核算：人工操作多、标准不统一</h2>
+        </div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>重点场景：发票 / 报销单 / 合同 / 回单 等</span>
+        </div>
+      </div>
+
+      <div class="two-column">
+        <div class="col">
+          <div class="card-soft">
+            <h3>现有业务流程（简化）</h3>
+            <div class="flow mt-4">
+              <div class="flow-step">
+                <div class="flow-step-title">1. 票据收集</div>
+                <div class="flow-step-sub">纸质票据、电子发票、扫描件、截图等多种来源。</div>
+              </div>
+              <div class="flow-arrow">
+                <i class="fa-solid fa-angles-right"></i>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-title">2. 人工识别核对</div>
+                <div class="flow-step-sub">录入抬头、金额、税率、项目、部门等信息，逐张核对。</div>
+              </div>
+              <div class="flow-arrow">
+                <i class="fa-solid fa-angles-right"></i>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-title">3. 凭证编制与入账</div>
+                <div class="flow-step-sub">根据科目、税务规则人工选择会计科目及摘要，手工生成凭证。</div>
+              </div>
+              <div class="flow-arrow">
+                <i class="fa-solid fa-angles-right"></i>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-title">4. 归档与查验</div>
+                <div class="flow-step-sub">纸质 / 电子档案归档，凭证与票据一一对应，备审计抽查。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-ghost mt-4">
+            <h3>典型问题</h3>
+            <ul class="list list-strong mt-2">
+              <li><strong>人为差错：</strong>大量手工录入与核对，漏录 / 错录 / 重复报销难以完全避免。</li>
+              <li><strong>效率瓶颈：</strong>高峰期（报销季、税务期）票量大，财务人员加班严重。</li>
+              <li><strong>标准不一：</strong>不同人员判断口径不同，科目选择、摘要用语不统一。</li>
+              <li><strong>追溯困难：</strong>跨期查询某张票据的业务背景、审批流程、凭证对应关系费时。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card-accent-blue">
+            <div class="icon-circle">
+              <i class="fa-solid fa-exclamation"></i>
+            </div>
+            <h3>业务影响与风险集中点</h3>
+            <ul class="list list-strong mt-2">
+              <li><strong>合规与税务风险：</strong>票面信息识别错误导致抵扣不合规、税负异常。</li>
+              <li><strong>审计压力：</strong>审计抽查时需要大量时间重新核对票据与凭证。</li>
+              <li><strong>人力成本高：</strong>大量精力耗在“抄写”和“搬运”上，财务难以向业务伙伴角色转型。</li>
+            </ul>
+
+            <div class="mt-6">
+              <div class="label">AI 介入空间</div>
+              <p class="mt-2">
+                该环节具有<strong class="emphasis">标准化强、样本量大、规则清晰</strong>的典型特征，
+                极适合通过<span class="emphasis">计算机视觉（OCR）+ NLP + 规则引擎 + RPA</span>实现端到端自动化。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第5页：痛点二 滚动预测 -->
+    <section class="slide" data-index="4">
+      <div class="flex justify-between items-center">
+        <div>
+          <div class="label">Pain Point 2</div>
+          <h2>业务数据滚动预测：模型重搭、版本混乱、难以实时联动</h2>
+        </div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>应用焦点：收入 / 成本 / 现金流滚动预测</span>
+        </div>
+      </div>
+
+      <div class="two-column">
+        <div class="col">
+          <div class="card-soft">
+            <h3>当前预测方式</h3>
+            <ul class="list list-strong mt-2">
+              <li><strong>以 Excel 模型为主：</strong>通过历史数据手工搭建回归、比例分摊等简单模型。</li>
+              <li><strong>数据来自多系统导出：</strong>ERP、CRM、业务系统、第三方平台等。</li>
+              <li><strong>主要由人根据经验调整：</strong>对季节性、促销活动、政策变化等依靠主观判断。</li>
+            </ul>
+
+            <h3 class="mt-6">典型挑战</h3>
+            <ul class="list list-strong mt-2">
+              <li><strong>预测周期长：</strong>数据准备、模型搭建和结果沟通均耗时，难以做到高频滚动更新。</li>
+              <li><strong>颗粒度有限：</strong>难以做到按产品线、渠道、区域等多维度精细预测。</li>
+              <li><strong>版本管理混乱：</strong>多人协作时存在“V1_最终版_最终2”现象，口径不统一。</li>
+              <li><strong>预测准确性难评估：</strong>缺乏系统化的预测误差分析与模型迭代机制。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="chart-placeholder">
+            <div class="chart-header">
+              <span>示意图：AI 驱动的滚动预测 vs 传统人工预测</span>
+              <div class="chart-legend">
+                <div class="legend-item">
+                  <span class="legend-dot"></span>
+                  <span>AI 预测</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot alt"></span>
+                  <span>人工预测</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-lines">
+              <div class="chart-row"></div>
+              <div class="chart-row"></div>
+              <div class="chart-row"></div>
+              <div class="chart-row"></div>
+            </div>
+
+            <!-- 简化 SVG 折线占位 -->
+            <svg class="chart-line-main" viewBox="0 0 100 40" preserveAspectRatio="none">
+              <path d="M0 28 L15 24 L25 22 L40 18 L55 16 L70 14 L85 13 L100 12"></path>
+            </svg>
+            <svg class="chart-line-aux" viewBox="0 0 100 40" preserveAspectRatio="none">
+              <path d="M0 30 L15 27 L25 26 L40 24 L55 22 L70 19 L85 17 L100 15"></path>
+            </svg>
+
+            <div style="position:absolute;bottom:12px;left:18px;font-size:11px;color:var(--text-muted);">
+              <span>时间维度（按月 / 周）</span>
+            </div>
+            <div style="position:absolute;top:46px;left:4px;font-size:11px;color:var(--text-muted);writing-mode:vertical-rl;transform:rotate(180deg);">
+              指标值（收入 / 成本 / 利润等）
+            </div>
+          </div>
+
+          <div class="card-ghost mt-4">
+            <h3>AI 能改善什么？（预告）</h3>
+            <ul class="list mt-2">
+              <li>用 <strong>机器学习模型</strong>自动捕捉季节性、趋势与异常事件影响。</li>
+              <li>快速生成<span class="emphasis">多情景预测</span>（基线、乐观、保守），支持业务决策。</li>
+              <li>通过<span class="emphasis">自动误差分析</span>，持续迭代预测模型，提升准确性。</li>
+              <li>支持<span class="emphasis">按产品/区域/客户</span>等维度下钻，形成可操作的业务建议。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第6页：痛点三 数据导出及加工 -->
+    <section class="slide" data-index="5">
+      <div class="flex justify-between items-center">
+        <div>
+          <div class="label">Pain Point 3</div>
+          <h2>数据导出及加工：重复劳动挤占财务分析时间</h2>
+        </div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>对象：ERP / 费用 / 银企直连 / 业务系统 等多源数据</span>
+        </div>
+      </div>
+
+      <div class="two-column">
+        <div class="col">
+          <div class="card-soft">
+            <h3>典型“日常工作流程”拆解</h3>
+            <div class="flow mt-4">
+              <div class="flow-step">
+                <div class="flow-step-title">1. 多系统导出</div>
+                <div class="flow-step-sub">登录多个系统，按日期 / 业务维度反复导出 Excel/CSV。</div>
+              </div>
+              <div class="flow-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-title">2. 清洗与标准化</div>
+                <div class="flow-step-sub">字段重命名、格式统一、币种转换、日期标准化等。</div>
+              </div>
+              <div class="flow-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-title">3. 合并与匹配</div>
+                <div class="flow-step-sub">多表 VLOOKUP、数据透视、合并、拆分、打标签。</div>
+              </div>
+              <div class="flow-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-title">4. 报表输出</div>
+                <div class="flow-step-sub">复制粘贴到报表模板，制作图表，按口径检查。</div>
+              </div>
+            </div>
+
+            <ul class="list list-strong mt-4">
+              <li><strong>重复频率高：</strong>周报、月报、滚动预测、专项分析均要重复上述操作。</li>
+              <li><strong>高度依赖个人经验：</strong>复杂公式和数据关系常常只掌握在少数人手里。</li>
+              <li><strong>流程不可追溯：</strong>出问题时难以快速定位是哪一步数据被错误处理。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card-accent-amber">
+            <div class="icon-circle alt-amber">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3>业务影响</h3>
+            <ul class="list list-strong mt-2">
+              <li><strong>占用大量时间：</strong>数据加工本身不创造直接价值，却占用了财务人员大部分时间。</li>
+              <li><strong>对分析深度造成挤压：</strong>时间不够用，导致只能做“结果呈现”，难以深入做“原因分析”。</li>
+              <li><strong>数据质量难以保障：</strong>复杂手工操作导致口径漂移、误操作不可避免。</li>
+            </ul>
+
+            <div class="mt-6">
+              <h3>AI + RPA 的机会点</h3>
+              <ul class="list mt-2">
+                <li>通过 <strong>RPA 机器人</strong>自动化完成登录、导出、上传等机械操作。</li>
+                <li>利用 <strong>AI 生成数据加工脚本 / SQL</strong>，统一口径并可复用。</li>
+                <li>基于历史报表模板，<strong>自动生成标准化报表与可视化图表</strong>。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第7页：AI 解决方案总览与痛点映射 -->
+    <section class="slide" data-index="6">
+      <div class="flex justify-between items-center">
+        <div>
+          <div class="label">Part 3 · 解决方案</div>
+          <h2>AI 如何逐一解决财务痛点？——场景与技术映射</h2>
+        </div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>目标：从“想用 AI”变为“AI 具体做什么”</span>
+        </div>
+      </div>
+
+      <div class="mapping-grid">
+        <div class="card-soft">
+          <h3>一、票据识别及核算</h3>
+          <div class="mapping-row mt-4">
+            <span class="mapping-tag">痛点</span>
+            <div class="mapping-text">
+              <strong>人工录入与审核耗时</strong>，错误率高，标准不统一，审计压力大。
+            </div>
+          </div>
+          <div class="mapping-row">
+            <span class="mapping-tag" style="border-color:rgba(59,130,246,0.75);color:#bfdbfe;">AI 方案</span>
+            <div class="mapping-text">
+              <strong>智能票据识别中心</strong>：<br>
+              · 利用 OCR + CV 自动识别票面信息（抬头、金额、税率、项目等）；<br>
+              · 结合 NLP 解析报销说明、合同条款，自动提取业务要素；<br>
+              · 通过规则引擎 + 机器学习自动推荐会计科目与摘要；<br>
+              · 异常票据（金额异常、重复报销、税号异常）自动高亮并集中审核。
+            </div>
+          </div>
+          <div class="mapping-row">
+            <span class="mapping-tag" style="border-color:rgba(34,197,94,0.8);color:#bbf7d0;">价值</span>
+            <div class="mapping-text">
+              录入与核算效率提升 <strong>60%–80%</strong>，错误率显著下降，审计与税务合规风险可量化、可追溯。
+            </div>
+          </div>
+
+          <h3 class="mt-6">二、滚动预测与分析</h3>
+          <div class="mapping-row mt-2">
+            <span class="mapping-tag">痛点</span>
+            <div class="mapping-text">
+              数据准备慢、预测建模难、结果解释性弱，难以支持高频业务决策。
+            </div>
+          </div>
+          <div class="mapping-row">
+            <span class="mapping-tag" style="border-color:rgba(59,130,246,0.75);color:#bfdbfe;">AI 方案</span>
+            <div class="mapping-text">
+              <strong>智能滚动预测引擎</strong>：<br>
+              · 基于时间序列模型 + 机器学习自动训练预测模型；<br>
+              · 支持按产品、区域、渠道等多维度预测与下钻；<br>
+              · 自动生成多情景（基线 / 乐观 / 保守）预测结果；<br>
+              · 提供预测误差分析与关键驱动因素识别，辅助业务沟通。
+            </div>
+          </div>
+        </div>
+
+        <div class="card-soft">
+          <h3>三、数据导出及加工自动化</h3>
+          <div class="mapping-row mt-4">
+            <span class="mapping-tag">痛点</span>
+            <div class="mapping-text">
+              多系统导数、清洗、合并高度重复，人力成本高且易出错。
+            </div>
+          </div>
+          <div class="mapping-row">
+            <span class="mapping-tag" style="border-color:rgba(59,130,246,0.75);color:#bfdbfe;">AI 方案</span>
+            <div class="mapping-text">
+              <strong>AI+RPA 数据管道</strong>：<br>
+              · RPA 自动登录各系统并定时导出原始数据；<br>
+              · AI 自动生成和维护数据清洗规则（字段映射、单位换算、异常值处理）；<br>
+              · 自动生成标准化数据集，为报表和分析工具提供统一数据源；<br>
+              · 基于模板自动输出常规报表并推送给相关负责人。
+            </div>
+          </div>
+
+          <h3 class="mt-6">四、辅助决策与智能问答</h3>
+          <div class="mapping-row mt-2">
+            <span class="mapping-tag">场景</span>
+            <div class="mapping-text">
+              管理层或业务团队希望通过自然语言快速获取财务数据和分析结论。
+            </div>
+          </div>
+          <div class="mapping-row">
+            <span class="mapping-tag" style="border-color:rgba(59,130,246,0.75);color:#bfdbfe;">AI 方案</span>
+            <div class="mapping-text">
+              <strong>财务智能助手</strong>：<br>
+              · 支持“自然语言问报表”：例如“本月营销费用同比变化及主要原因？”；<br>
+              · 自动调用数据模型和报表，生成结构化答案与图表；<br>
+              · 提供简单业务场景模拟（如调整单项预算或价格策略的影响）。
+            </div>
+          </div>
+
+          <div class="card-ghost mt-4">
+            <h3>总体收益</h3>
+            <ul class="list mt-2">
+              <li>人力从“搬运型”工作转向“分析和决策支持”。</li>
+              <li>关键流程可视化、可量化，内控与合规更透明。</li>
+              <li>数据驱动文化渗透，强化财务与业务的协同决策能力。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第8页：2026 年 AI 融入财务进度排期 -->
+    <section class="slide" data-index="7">
+      <div class="flex justify-between items-center">
+        <div>
+          <div class="label">Part 4 · 2026 路线图</div>
+          <h2>2026 年 AI 融入财务的季度进度排期</h2>
+        </div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>假设 2025 年完成基础数据治理与选型，2026 年全面推进落地</span>
+        </div>
+      </div>
+
+      <div class="card-soft mt-4">
+        <h3>总体目标：打造“端到端智能财务运营”闭环</h3>
+        <ul class="list mt-2">
+          <li>以 <strong>票据识别及核算</strong> 为切入点，建立可复制的 AI 项目交付范式。</li>
+          <li>逐步将 <strong>滚动预测、数据加工自动化</strong> 纳入统一的智能财务平台。</li>
+          <li>最终形成 <strong>智能决策与问答</strong> 能力，为管理层提供实时、可信的决策支持。</li>
+        </ul>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-quarter">2026 Q1</div>
+          <div class="timeline-focus">顶层设计与试点落地</div>
+          <ul class="timeline-list">
+            <li>完成财务全流程梳理，明确 AI 优先改造清单与收益评估模型。</li>
+            <li>启动 <strong>票据识别及核算</strong> 试点项目（选择 1–2 个业务单元）。</li>
+            <li>搭建基础 AI 平台（模型服务、OCR 服务、RPA 管理等）。</li>
+            <li>建立数据质量监控与异常反馈机制。</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-quarter">2026 Q2</div>
+          <div class="timeline-focus">票据识别全面上线</div>
+          <ul class="timeline-list">
+            <li>完成发票 / 报销单 / 合同等主要票据的 AI 识别与自动记账上线。</li>
+            <li>将试点经验固化为 <strong>标准实施模板和操作手册</strong>，推广到全公司。</li>
+            <li>将票据数据与 ERP、费用系统打通，实现 <strong>凭证自动生成与归档</strong>。</li>
+            <li>上线票据合规与异常预警看板，服务税务与审计需求。</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-quarter">2026 Q3</div>
+          <div class="timeline-focus">智能滚动预测与数据管道</div>
+          <ul class="timeline-list">
+            <li>构建 <strong>收入 / 成本 / 费用滚动预测</strong> 的机器学习模型并上线试运行。</li>
+            <li>建设统一 <strong>财务数据中台</strong>，整合 ERP / 业务 / 外部数据源。</li>
+            <li>部署 <strong>RPA 机器人</strong>，自动化常规导数与数据清洗工作。</li>
+            <li>形成至少 3 个典型分析场景（如毛利分析、费用效率分析）的 AI 模板。</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-quarter">2026 Q4</div>
+          <div class="timeline-focus">智能决策与持续优化</div>
+          <ul class="timeline-list">
+            <li>上线 <strong>财务智能问答助手</strong>，支持自然语言查询报表与分析结果。</li>
+            <li>将 AI 预测结果与预算管理体系打通，支持滚动预算与差异分析。</li>
+            <li>建立 <strong>AI 项目绩效评估机制</strong>（节省人力、提升准确率等指标）。</li>
+            <li>总结 2026 年经验，规划 2027 年向 <strong>业务前端（定价、投放、投融资）</strong> 延伸的 AI 项目。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第9页：总结与展望 -->
+    <section class="slide" data-index="8">
+      <div class="flex justify-between items-center">
+        <div>
+          <div class="label">总结</div>
+          <h2>从“算账”到“算未来”：AI 驱动的财务角色转型</h2>
+        </div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>重点：识别价值、控制节奏、重视变革管理</span>
+        </div>
+      </div>
+
+      <div class="two-column">
+        <div class="col">
+          <div class="card-soft">
+            <h3>1. AI 给财务带来的核心价值</h3>
+            <ul class="list list-strong mt-2">
+              <li><strong>效率提升：</strong>票据处理、数据加工等高频重复工作自动化，人力释放 30%–50%。</li>
+              <li><strong>风险可控：</strong>关键流程数字化、可追溯，审计与合规工作从“事后补救”走向“事前预警”。</li>
+              <li><strong>决策赋能：</strong>从静态报表输出转向动态、情景化的预测与分析支持。</li>
+            </ul>
+          </div>
+
+          <div class="card-ghost mt-4">
+            <h3>2. 推进过程中的关键成功要素</h3>
+            <ul class="list mt-2">
+              <li>做好 <strong>数据治理与口径统一</strong>，确保 AI 建立在高质量数据之上。</li>
+              <li>以 <strong>业务场景为导向</strong>，小步快跑，优先选择“高频+可量化收益”的场景。</li>
+              <li>重视 <strong>变革管理与培训</strong>，让财务人员从“使用者”转变为“设计者与监督者”。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card-accent-green">
+            <div class="icon-circle alt-green">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+            </div>
+            <h3>3. 展望：构建“智能财务运营中枢”</h3>
+            <ul class="list mt-2">
+              <li>以票据识别、滚动预测和数据管道为基础，逐步延展到预算、定价、投融资决策等前端场景。</li>
+              <li>将 AI 能力沉淀为 <strong>可复用的组件</strong>（识别、预测、评分、推荐、自动执行等）。</li>
+              <li>让财务真正从“记账、核算”角色，升级为 <strong>业务共同体的智能决策伙伴</strong>。</li>
+            </ul>
+
+            <div class="mt-6">
+              <p>2026 年，是财务从传统职能走向智能中枢的关键一年。通过科学排期与稳健推进，<span class="emphasis">AI 将不再是概念，而是每天都在使用的基础设施</span>。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>感谢聆听</span>
+        <span>欢迎讨论具体业务场景与试点方案</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- 底部导航 -->
+  <div class="nav">
+    <div class="nav-left">
+      <button class="nav-btn" id="prevBtn" type="button">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>上一页</span>
+      </button>
+      <button class="nav-btn" id="nextBtn" type="button">
+        <span>下一页</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+    <div class="nav-right">
+      <div class="hint">提示：可使用键盘 ← →、PageUp / PageDown 或空格翻页</div>
+      <div class="page-indicator" id="pageIndicator">1 / 9</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let current = 0;
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const indicator = document.getElementById('pageIndicator');
+
+      function showSlide(index) {
+        if (index < 0 || index >= total) return;
+        slides[current].classList.remove('active');
+        current = index;
+        slides[current].classList.add('active');
+        indicator.textContent = (current + 1) + ' / ' + total;
+      }
+
+      prevBtn.addEventListener('click', function () {
+        showSlide(current - 1);
+      });
+
+      nextBtn.addEventListener('click', function () {
+        showSlide(current + 1);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        const key = e.key;
+        if (key === 'ArrowRight' || key === 'PageDown' || key === ' ') {
+          e.preventDefault();
+          showSlide(current + 1);
+        } else if (key === 'ArrowLeft' || key === 'PageUp') {
+          e.preventDefault();
+          showSlide(current - 1);
+        } else if (key === 'Home') {
+          e.preventDefault();
+          showSlide(0);
+        } else if (key === 'End') {
+          e.preventDefault();
+          showSlide(total - 1);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+```
